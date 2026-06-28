@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -520,7 +521,7 @@
             corn: { name: "ข้าวโพด", icon: "🌽", tree: "🌽", rarity: "Rare", desc: "พืชไร่โตเร็ว ช่วยกักเก็บไนโตรเจนส่วนเกิน ปรับปรุงดินเสื่อมโทรม", xp: 50, minT: 60, maxT: 120, minP: 10, maxP: 25 },
             
             // Legendary (2-3 นาที -> 120-180 วิ) - ราคา 25 - 40 เพชร
-            watermelon: { name: "แตงโม", icon: "🍉", tree: "🍉", rarity: "Legendary", desc: "พืชเลื้อยอวบน้ำสูง ช่วยเก็บกักความเย็น in หน้าดินได้ยาวนานสูงสุด!", xp: 90, minT: 120, maxT: 180, minP: 25, maxP: 40 },
+            watermelon: { name: "แตงโม", icon: "🍉", tree: "🍉", rarity: "Legendary", desc: "พืชเลื้อยอวบน้ำสูง ช่วยเก็บกักความเย็นในหน้าดินได้ยาวนานสูงสุด!", xp: 90, minT: 120, maxT: 180, minP: 25, maxP: 40 },
             pumpkin: { name: "ฟักทอง", icon: "🎃", tree: "🎃", rarity: "Legendary", desc: "ใบกว้างใหญ่ช่วยกันแสงแดดรังสีอัลตราไวโอเลตไม่ให้หน้าดินถูกทำลาย", xp: 90, minT: 120, maxT: 180, minP: 25, maxP: 40 },
             apple: { name: "แอปเปิ้ล", icon: "🍎", tree: "🍎", rarity: "Legendary", desc: "ยืนต้นไม้ผลกักเก็บคาร์บอนระยะยาวสูงสุดถึง 15-20 กิโลกรัมต่อปี!", xp: 100, minT: 120, maxT: 180, minP: 25, maxP: 40 },
             bamboo: { name: "ไผ่", icon: "🎋", tree: "🎋", rarity: "Legendary", desc: "ไผ่เป็นพืชโตเร็วที่คายออกซิเจนมากกว่าต้นไม้อื่นถึง 35%!", xp: 100, minT: 120, maxT: 180, minP: 25, maxP: 40 },
@@ -535,7 +536,7 @@
             mushroom: { name: "เห็ดโบราณ", icon: "🍄", tree: "🍄", rarity: "Divine", desc: "ผู้ย่อยสลายที่ช่วยหมุนเวียนแร่ธาตุอาหารให้ระบบนิเวศน์ทางธรรมชาติอุดมสมบูรณ์", xp: 200, minT: 300, maxT: 480, minP: 90, maxP: 130 },
             chilli: { name: "พริก", icon: "🌶️", tree: "🌶️", rarity: "Divine", desc: "พืชไล่แมลงตามธรรมชาติโดยไม่ต้องพึ่งพาสารเคมีกำจัดแมลงที่เป็นพิษต่อโลก", xp: 210, minT: 300, maxT: 480, minP: 90, maxP: 130 },
             cocoa: { name: "โกโก้", icon: "🍫", tree: "🍫", rarity: "Divine", desc: "ไม้สวนร่มครึ้ม ช่วยดูดซับก๊าซเรือนกระจกได้อย่างทรงประสิทธิภาพในระยะยาว", xp: 220, minT: 300, maxT: 480, minP: 90, maxP: 130 },
-            sunflower: { name: "ทานตะวัน", icon: "🌻", tree: "🌻", rarity: "Divine", desc: "พืชดูดซับรังสีและสารพิษโลหะหนักในหน้าดิน คืนความบริสุทธิ์คืนสุขชีวิตให้แก่ดิน", xp: 250, minT: 300, maxT: 480, minP: 90, maxP: 130 }
+            sunflower: { name: "ทานตะวัน", icon: "🌻", tree: "🌻", rarity: "Divine", desc: "พืชดูดซับรังสีและสารพิษโลหะหนัก in หน้าดิน คืนความบริสุทธิ์คืนสุขชีวิตให้แก่ดิน", xp: 250, minT: 300, maxT: 480, minP: 90, maxP: 130 }
         };
 
         const MISSION_POOL = [
@@ -550,13 +551,13 @@
 
         let gameState = {
             level: 1, exp: 0, requiredExp: 100,
-            diamonds: 20,
+            diamonds: 20, // ตั้งค่าเพชรเริ่มต้นที่ 20 เพชรตามความต้องการ 💎
             totalExpAccumulated: 0, totalHarvested: 0,
             inventory: { carrot: 1, tomato: 0, watermelon: 0, sunflower: 0, mango: 0 },
             
             // New Features
             totalPulls: 0,
-            items: { shovel: 1, water: 1 }, // แก้ไขคีย์ wateringCan เป็น water เพื่อให้ตรงกัน
+            items: { shovel: 1, water: 1 }, 
             activeTool: null, 
             moveSourceIndex: null,
             selectedSeed: null,
@@ -582,10 +583,10 @@
         ];
 
         // ==========================================
-        // Safe Diamond Setter (ควบคุมการจำกัดเพชรสูงสุด 9,999,999)
+        // Safe Diamond Setter (Capped at 99,999,999)
         // ==========================================
         function addDiamonds(amount) {
-            gameState.diamonds = Math.min(9999999, gameState.diamonds + amount);
+            gameState.diamonds = Math.min(99999999, gameState.diamonds + amount);
             updateLevelUI();
         }
 
@@ -709,7 +710,7 @@
                 gemBadge.style.transform = "scale(1.15)";
                 setTimeout(() => gemBadge.style.transform = "scale(1)", 150);
             }
-            if (document.getElementById('totalExp')) document.getElementById('totalExp').innerText = gameState.totalExpAccumulated;
+            if (document.getElementById('totalExp')) document.getElementById('totalExp').innerText = gameState.totalExpAccumulated.toLocaleString();
             if (document.getElementById('totalHarvested')) document.getElementById('totalHarvested').innerText = `${gameState.totalHarvested} ต้น`;
             
             const percent = (gameState.exp / gameState.requiredExp) * 100;
@@ -801,10 +802,10 @@
                     
                     playBeepSound(523.25, 0.15); setTimeout(() => playBeepSound(659.25, 0.15), 150);
                     addExp(mission.rewardXp);
-                    addDiamonds(mission.rewardGem); // ใช้เซ็ตเตอร์เพชรปลอดภัยสะสมจำกัด 9,999,999
+                    addDiamonds(mission.rewardGem); // ใช้เซ็ตเตอร์เพชรปลอดภัยสะสมจำกัด 99,999,999
                     
                     renderMissions();
-                    showToast(`กู้โลกสำเร็จ! รับ EXP +${mission.rewardXp} และเพชร +${mission.rewardGem} 💎`);
+                    showToast("กู้โลกสำเร็จ! 🌿");
                 }
             }
         }
@@ -846,8 +847,17 @@
         // Shop & Tools System
         // ==========================================
         function openShop() { document.getElementById('shopModal').classList.add('active'); }
+        
+        // ล้างข้อมูลประวัติตราสัญญลักษณ์ Gacha Rarity ป้องกันการซ้อนทับ
         function closeModal(id) { 
-            document.getElementById(id).classList.remove('active'); 
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('active');
+                
+                // ล้างประวัติป้ายสัญลักษณ์ความหายาก (Rarity badge) ใน Gacha Modal เพื่อความสะอาดตา
+                const badges = modal.querySelectorAll('.seed-rarity');
+                badges.forEach(badge => badge.remove());
+            }
             gameState.sellPendingIndex = null;
         }
 
@@ -884,10 +894,10 @@
         }
 
         // ==========================================
-        // Gacha System (New Rates & Pity)
+        // Gacha System (Rates & Pity with Reset)
         // ==========================================
         function drawSeedGacha() {
-            if (gameState.diamonds < 1) { showToast("เพชรไม่พอหมุน 💎! ทำภารกิจสิ!"); return; }
+            if (gameState.diamonds < 1) { showToast("เพชรไม่พอหมุน 💎!"); return; }
 
             gameState.diamonds -= 1;
             gameState.totalPulls += 1;
@@ -904,8 +914,11 @@
                 if (btnGacha) btnGacha.disabled = false;
 
                 let targetRarity = "Common";
-                if (gameState.totalPulls % 100 === 0) {
-                    targetRarity = "Divine"; // การันตี
+                
+                // ตรวจสอบระบบการการันตีเมื่อสุ่มครบ 100 ครั้ง
+                if (gameState.totalPulls >= 100) {
+                    targetRarity = "Divine"; // การันตี Divine แน่นอน
+                    gameState.totalPulls = 0; // ทำการรีเซ็ตตัวนับสุ่มครั้งสะสมกลับไปที่ 0 ทันที
                 } else {
                     const roll = Math.random() * 100;
                     if (roll <= 5) targetRarity = "Divine";           // 5%
@@ -914,6 +927,9 @@
                     else if (roll <= 55) targetRarity = "Rare";       // 25%
                     else targetRarity = "Common";                     // 45%
                 }
+
+                // อัปเดต UI เพื่อรีเฟรชค่าการแสดงผล pullCountText ใหม่อีกครั้งอย่างถูกต้อง
+                updateLevelUI();
 
                 const eligibleSeeds = Object.keys(SEED_DATABASE).filter(k => SEED_DATABASE[k].rarity === targetRarity);
                 const randomKey = eligibleSeeds[Math.floor(Math.random() * eligibleSeeds.length)];
@@ -943,17 +959,21 @@
             const badge = document.createElement('span');
             badge.className = `seed-rarity rarity-${seedObj.rarity.toLowerCase()}`;
             badge.innerText = seedObj.rarity;
-            badge.style.display = "block"; badge.style.width = "fit-content"; badge.style.margin = "5px auto 15px";
+            badge.style.display = "block";
+            badge.style.width = "fit-content";
+            badge.style.margin = "5px auto 15px";
             
             const descEl = document.getElementById('modalSeedDesc');
-            if(descEl) descEl.parentNode.insertBefore(badge, descEl);
+            if (descEl) {
+                descEl.parentNode.insertBefore(badge, descEl);
+            }
 
             const modal = document.getElementById('gachaModal');
             if (modal) modal.classList.add('active');
         }
 
         // ==========================================
-        // Garden & Real-time Growth (Updated pricing mechanism)
+        // Garden & Real-time Growth
         // ==========================================
         function addPlot() {
             const emptyIndex = gameState.gardenSlots.findIndex(s => !s.unlocked);
@@ -992,12 +1012,15 @@
             Object.keys(SEED_DATABASE).forEach(key => {
                 const seed = SEED_DATABASE[key];
                 const count = gameState.inventory[key] || 0;
+                const rarityClass = `rarity-${seed.rarity.toLowerCase()}`;
+                
                 const isSelected = gameState.selectedSeed === key;
+
                 container.innerHTML += `
                     <div class="seed-card ${isSelected ? 'selected' : ''}" onclick="selectSeed('${key}')" style="opacity: ${count > 0 ? 1 : 0.45};">
                         <div class="seed-icon">${seed.icon}</div>
                         <div class="seed-name">เมล็ด${seed.name}</div>
-                        <div class="seed-rarity rarity-${seed.rarity.toLowerCase()}">${seed.rarity}</div>
+                        <div class="seed-rarity ${rarityClass}">${seed.rarity}</div>
                         <div style="font-size:10px; margin-top:2px; color:var(--text-gray);">คลัง: ${count}</div>
                     </div>
                 `;
@@ -1092,11 +1115,11 @@
                 if (slot.plant && slot.plant.currentT < slot.plant.maxT) {
                     slot.plant.currentT += 30; // เร่งเวลา 30 วิ
                     if(slot.plant.currentT > slot.plant.maxT) slot.plant.currentT = slot.plant.maxT;
-                    gameState.items.water--; // แก้ไขจาก wateringCan เป็น water
+                    gameState.items.water--; 
                     showToast("รดน้ำสำเร็จ! ต้นไม้โตเร็วขึ้น 30 วินาที 🪣");
                     playBeepSound(440, 0.1);
                     
-                    if(gameState.items.water <= 0) toggleTool('water'); // แก้ไขจาก wateringCan เป็น water
+                    if(gameState.items.water <= 0) toggleTool('water'); 
                     updateLevelUI(); updateGardenUI();
                 } else { showToast("ต้นไม้นี้โตเต็มที่แล้ว หรือเป็นแปลงว่าง!"); }
                 return;
@@ -1109,9 +1132,8 @@
                 if (gameState.inventory[key] > 0) {
                     gameState.inventory[key]--;
                     const seedData = SEED_DATABASE[key];
-                    // สุ่มเวลาเติบโต
+                    
                     const randomTime = Math.floor(Math.random() * (seedData.maxT - seedData.minT + 1)) + seedData.minT;
-                    // สุ่มราคาตอบแทนตามช่วงความหายากตอนปลูก
                     const randomPrice = Math.floor(Math.random() * (seedData.maxP - seedData.minP + 1)) + seedData.minP;
                     
                     slot.plant = { key: key, currentT: 0, maxT: randomTime, price: randomPrice };
@@ -1133,7 +1155,7 @@
                 
                 document.getElementById('npcTreeIcon').innerText = seedData.tree;
                 document.getElementById('npcTreeName').innerText = `ต้น${seedData.name}`;
-                document.getElementById('npcPrice').innerText = slot.plant.price; // แสดงราคาขายที่สุ่มได้ของต้นนี้
+                document.getElementById('npcPrice').innerText = slot.plant.price;
                 document.getElementById('npcModal').classList.add('active');
             } else {
                 showToast("กำลังเติบโต... ใช้บัวรดน้ำช่วยเร่งได้นะ!");
@@ -1146,9 +1168,9 @@
                 const plant = gameState.gardenSlots[idx].plant;
                 const seedKey = plant.key;
                 const seedData = SEED_DATABASE[seedKey];
-                const price = plant.price; // ใช้ราคาที่เก็บไว้ในตัวต้นไม้
+                const price = plant.price;
                 
-                addDiamonds(price); // เพิ่มเพชรจำกัดที่ 9,999,999
+                addDiamonds(price); 
                 gameState.totalHarvested++;
                 addExp(seedData.xp);
 
@@ -1164,7 +1186,7 @@
         }
 
         // ==========================================
-        // ปฏิทินและบันทึกรักษ์โลก (Original 100%)
+        // ปฏิทินและบันทึกแคมเปญ (Original 100%)
         // ==========================================
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
